@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08080a">
+    <meta name="description" content="LSTECH Assistência Técnica em Taboão da Serra - SP. Manutenção de celulares, computadores, videogames, hardware e manutenção preventiva/corretiva.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="LSTECH Assistência Técnica | Tecnologia • Desempenho • Confiança">
+    <meta property="og:description" content="Diagnóstico preciso, peças de qualidade e orçamento rápido pelo WhatsApp para celulares, PCs, consoles e hardware.">
+    <title>LSTECH Assistência Técnica | Tecnologia • Desempenho • Confiança</title>
+
+    <!-- Favicon SVG inline (evita 404 no GitHub Pages) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cpath d='M20 2L36 8.5V21C36 31.2 29.1 38.7 20 42C10.9 38.7 4 31.2 4 21V8.5L20 2Z' fill='%23141418' stroke='%23e60012' stroke-width='3'/%3E%3Cpath d='M13 22L18 27L28 16' stroke='%23ff1e2d' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Chakra Petch (Tech/Gamer) & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script defer src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tech: ['"Chakra Petch"', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ls: {
+                            black: '#08080a',
+                            dark: '#101015',
+                            card: '#14141a',
+                            cardHover: '#1c1c24',
+                            red: '#e60012',
+                            redBright: '#ff1e2d',
+                            silver: '#c0c4cc',
+                            muted: '#959ba6',
+                            whatsapp: '#25D366',
+                            whatsappHover: '#1ebe5d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #08080a;
+            color: #ffffff;
+        }
+
+        section[id] {
+            scroll-margin-top: 5.5rem;
+        }
+
+        /* Barra de progresso no topo ao rolar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #e60012, #ff4754, #c0c4cc);
+            box-shadow: 0 0 12px rgba(255, 30, 45, 0.85);
+            z-index: 60;
+            transition: width 0.08s linear;
+        }
+
+        /* Fundo tech detalhado: grade dupla + iluminação radial */
+        .bg-circuit-pattern {
+            background-color: #0a0a0e;
+            background-image:
+                radial-gradient(circle at 18% 20%, rgba(230, 0, 18, 0.20) 0%, transparent 42%),
+                radial-gradient(circle at 82% 18%, rgba(255, 30, 45, 0.14) 0%, transparent 38%),
+                radial-gradient(circle at 50% 85%, rgba(192, 196, 204, 0.08) 0%, transparent 48%),
+                linear-gradient(rgba(230, 0, 18, 0.085) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(230, 0, 18, 0.085) 1px, transparent 1px),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size:
+                100% 100%,
+                100% 100%,
+                100% 100%,
+                96px 96px,
+                96px 96px,
+                24px 24px,
+                24px 24px;
+            background-position: center;
+        }
+
+        /* Camada iluminada para seções secundárias */
+        .bg-tech-elevated {
+            position: relative;
+            background:
+                radial-gradient(ellipse 75% 45% at 50% 0%, rgba(230, 0, 18, 0.14), transparent 70%),
+                radial-gradient(circle at 12% 75%, rgba(255, 59, 71, 0.09), transparent 45%),
+                radial-gradient(circle at 90% 35%, rgba(192, 196, 204, 0.07), transparent 45%),
+                linear-gradient(180deg, #121218 0%, #0d0d12 100%);
+        }
+
+        /* Efeito metálico prata para o texto TECH */
+        .text-metal-silver {
+            background: linear-gradient(180deg, #ffffff 0%, #c0c4cc 65%, #7e8490 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Efeito vermelho metálico vibrante para o texto LS */
+        .text-metal-red {
+            background: linear-gradient(180deg, #ff3b47 0%, #e60012 60%, #9e000c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glow vermelho e efeito de varredura de brilho nos cards */
+        .service-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(160deg, rgba(28, 28, 36, 0.92) 0%, rgba(17, 17, 23, 0.96) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.7s ease;
+            pointer-events: none;
+        }
+        .service-card:hover::before {
+            left: 140%;
+        }
+        .service-card:hover {
+            background: linear-gradient(160deg, rgba(36, 36, 46, 0.96) 0%, rgba(22, 22, 30, 0.98) 100%);
+            border-color: rgba(255, 30, 45, 0.72);
+            box-shadow: 0 12px 34px rgba(230, 0, 18, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            transform: translateY(-6px);
+        }
+        .service-card:hover .service-icon-box {
+            transform: scale(1.08) rotate(-4deg);
+            box-shadow: 0 0 18px rgba(230, 0, 18, 0.45);
+        }
+        .service-icon-box {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        /* Entrada animada do Hero */
+        @keyframes heroFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-animate {
+            opacity: 0;
+            animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Animações do Núcleo CPU */
+        @keyframes coreFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes coreGlow {
+            0%, 100% { filter: drop-shadow(0 0 22px rgba(230, 0, 18, 0.45)); }
+            50% { filter: drop-shadow(0 0 42px rgba(255, 30, 45, 0.85)); }
+        }
+        @keyframes chipPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+        @keyframes scanLine {
+            0% { transform: translateY(-70px); opacity: 0; }
+            20% { opacity: 0.85; }
+            80% { opacity: 0.85; }
+            100% { transform: translateY(70px); opacity: 0; }
+        }
+        @keyframes badgeFloatA {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        @keyframes badgeFloatB {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(7px); }
+        }
+        .animate-core {
+            animation: coreFloat 4.8s ease-in-out infinite, coreGlow 3.2s ease-in-out infinite;
+        }
+        .animate-chip-pulse {
+            animation: chipPulse 2s ease-in-out infinite;
+        }
+        .animate-scan {
+            animation: scanLine 2.8s linear infinite;
+        }
+        .animate-badge-a {
+            animation: badgeFloatA 4.2s ease-in-out infinite;
+        }
+        .animate-badge-b {
+            animation: badgeFloatB 4.6s ease-in-out infinite;
+        }
+
+        /* Movimento sutil de luz de fundo */
+        @keyframes ambientFloat {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+            50% { transform: translate3d(18px, -14px, 0) scale(1.06); opacity: 1; }
+        }
+        .animate-ambient-light {
+            animation: ambientFloat 9s ease-in-out infinite;
+        }
+
+        /* Energia percorrendo as trilhas do circuito SVG */
+        @keyframes traceFlow {
+            0% { stroke-dashoffset: 600; opacity: 0.15; }
+            50% { opacity: 0.7; }
+            100% { stroke-dashoffset: 0; opacity: 0.15; }
+        }
+        .circuit-pulse {
+            stroke-dasharray: 90 510;
+            animation: traceFlow 5.5s linear infinite;
+        }
+        .circuit-pulse-delay {
+            stroke-dasharray: 70 530;
+            animation: traceFlow 6.5s linear infinite;
+            animation-delay: -2.8s;
+        }
+
+        /* Pulso sutil no botão flutuante do WhatsApp */
+        @keyframes whatsappPulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.65); }
+            70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .animate-whatsapp-pulse {
+            animation: whatsappPulse 2.4s infinite;
+        }
+
+        /* Animação de entrada ao rolar a página */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px) scale(0.98);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Respeita preferência de acessibilidade */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal, .hero-animate {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-ls-red selection:text-white overflow-x-hidden">
+
+    <!-- Barra de progresso de rolagem -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- 1. HEADER FIXO (NAVBAR) -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-ls-black/85 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <svg class="w-9 h-9 shrink-0 group-hover:scale-105 transition-transform" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M20 2L36 8.5V21C36 31.2 29.1 38.7 20 42C10.9 38.7 4 31.2 4 21V8.5L20 2Z" fill="#141418" stroke="#e60012" stroke-width="2.5"/>
+                        <path d="M13 22L18 27L28 16" stroke="#ff1e2d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="flex flex-col leading-none">
+                        <div class="font-tech font-bold italic text-2xl sm:text-3xl tracking-wider">
+                            <span class="text-metal-red">LS</span><span class="text-metal-silver">TECH</span>
+                        </div>
+                        <span class="js-subtitle text-[10px] sm:text-[11px] font-tech font-semibold uppercase tracking-[0.22em] text-ls-redBright mt-0.5">Assistência Técnica</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-8" aria-label="Navegação principal">
+                    <a href="#inicio" class="text-sm font-medium text-ls-silver hover:text-ls-redBright transition-colors">Início</a>
+                    <a href="#servicos" class="text-sm font-medium text-ls-silver hover:text-ls-redBright transition-colors">Serviços</a>
+                    <a href="#diferenciais" class="text-sm font-medium text-ls-silver hover:text-ls-redBright transition-colors">Diferenciais</a>
+                    <a href="#contato" class="text-sm font-medium text-ls-silver hover:text-ls-redBright transition-colors">Contato</a>
+                </nav>
+
+                <div class="hidden md:flex items-center">
+                    <a href="#" class="js-whatsapp-link inline-flex items-center gap-2 bg-ls-whatsapp hover:bg-ls-whatsappHover text-ls-black font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-green-500/20 transition-all hover:-translate-y-0.5">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Orçamento no WhatsApp
+                    </a>
+                </div>
+
+                <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 rounded-lg text-ls-silver hover:text-white hover:bg-white/10 focus:outline-none">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-ls-dark border-t border-white/10 px-4 pt-3 pb-6 shadow-2xl">
+            <div class="flex flex-col space-y-2">
+                <a href="#inicio" class="mobile-link px-3 py-2.5 rounded-lg text-base font-medium text-ls-silver hover:bg-white/5 hover:text-ls-redBright">Início</a>
+                <a href="#servicos" class="mobile-link px-3 py-2.5 rounded-lg text-base font-medium text-ls-silver hover:bg-white/5 hover:text-ls-redBright">Serviços</a>
+                <a href="#diferenciais" class="mobile-link px-3 py-2.5 rounded-lg text-base font-medium text-ls-silver hover:bg-white/5 hover:text-ls-redBright">Diferenciais</a>
+                <a href="#contato" class="mobile-link px-3 py-2.5 rounded-lg text-base font-medium text-ls-silver hover:bg-white/5 hover:text-ls-redBright">Contato</a>
+                <a href="#" class="js-whatsapp-link mt-3 flex items-center justify-center gap-2 bg-ls-whatsapp hover:bg-ls-whatsappHover text-ls-black font-bold px-4 py-3 rounded-xl shadow-md">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    Orçamento no WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section id="inicio" class="relative pt-32 pb-20 lg:pt-44 lg:pb-28 bg-circuit-pattern overflow-hidden">
+        <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-55" viewBox="0 0 1440 800" fill="none" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+                <linearGradient id="beamRed" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ff1e2d" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#e60012" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="beamSilver" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#d8dde6" stop-opacity="0.16"/>
+                    <stop offset="100%" stop-color="#c0c4cc" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <polygon points="920,-80 1280,-80 1560,520 1180,520" fill="url(#beamRed)"/>
+            <polygon points="-120,260 210,140 520,820 140,820" fill="url(#beamSilver)"/>
+            <path d="M0 160H220L290 230H540" stroke="#e60012" stroke-opacity="0.28" stroke-width="1.5"/>
+            <path d="M0 160H220L290 230H540" stroke="#ff3b47" stroke-width="2" class="circuit-pulse"/>
+            <circle cx="540" cy="230" r="4" fill="#ff1e2d" fill-opacity="0.75"/>
+            <path d="M1440 620H1160L1080 540H820" stroke="#ff1e2d" stroke-opacity="0.24" stroke-width="1.5"/>
+            <path d="M1440 620H1160L1080 540H820" stroke="#ff4754" stroke-width="2" class="circuit-pulse-delay"/>
+            <circle cx="820" cy="540" r="4" fill="#c0c4cc" fill-opacity="0.7"/>
+            <path d="M360 800V650L430 580V440" stroke="#c0c4cc" stroke-opacity="0.15" stroke-width="1.2"/>
+        </svg>
+
+        <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+            <div class="animate-ambient-light absolute -top-24 right-4 w-[540px] h-[540px] bg-ls-red/25 rounded-full blur-[125px]"></div>
+            <div class="animate-ambient-light absolute bottom-0 -left-24 w-[460px] h-[460px] bg-ls-red/18 rounded-full blur-[110px]" style="animation-delay: -4s;"></div>
+            <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-[420px] h-[240px] bg-white/5 rounded-full blur-[110px]"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="hero-animate inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-ls-red/15 border border-ls-red/45 text-ls-redBright font-tech font-semibold text-xs sm:text-sm tracking-[0.18em] uppercase mb-6 shadow-[0_0_20px_rgba(230,0,18,0.18)]" style="animation-delay: 0.05s;">
+                        <span class="w-2 h-2 rounded-full bg-ls-redBright animate-pulse"></span>
+                        <span class="js-slogan">Tecnologia • Desempenho • Confiança</span>
+                    </div>
+
+                    <h1 class="hero-animate font-tech font-bold italic uppercase text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08] mb-6 text-white" style="animation-delay: 0.18s;">
+                        Soluções de <span class="text-metal-red">alta performance</span> para seus dispositivos
+                    </h1>
+
+                    <p class="hero-animate text-ls-silver text-base sm:text-lg leading-relaxed mb-9 max-w-2xl mx-auto lg:mx-0" style="animation-delay: 0.3s;">
+                        Atendimento rápido, diagnóstico preciso e peças de qualidade para celulares, computadores, videogames e hardware em geral. Deixe seu equipamento pronto para o máximo desempenho.
+                    </p>
+
+                    <div class="hero-animate flex flex-col sm:flex-row gap-4 justify-center lg:justify-start" style="animation-delay: 0.42s;">
+                        <a href="#" class="js-whatsapp-link inline-flex items-center justify-center gap-2.5 bg-ls-whatsapp hover:bg-ls-whatsappHover text-ls-black font-bold px-8 py-4 rounded-xl shadow-lg shadow-green-500/20 transition-all hover:-translate-y-0.5 text-base">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            Solicitar Orçamento
+                        </a>
+                        <a href="#servicos" class="inline-flex items-center justify-center gap-2 bg-white/[0.04] hover:bg-ls-red/20 border-2 border-ls-red text-white font-tech font-bold uppercase tracking-wider px-8 py-4 rounded-xl transition-all hover:-translate-y-0.5 text-base">
+                            Ver Serviços
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-ls-redBright"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- NÚCLEO CPU / HARDWARE ANIMADO LSTECH -->
+                <div class="hero-animate lg:col-span-5 flex justify-center" style="animation-delay: 0.25s;">
+                    <div class="relative w-80 h-80 sm:w-[420px] sm:h-[420px] flex items-center justify-center">
+                        <div class="absolute inset-4 rounded-full bg-ls-red/22 blur-3xl pointer-events-none"></div>
+                        <div class="absolute inset-2 rounded-full border border-dashed border-ls-red/45 animate-[spin_26s_linear_infinite]"></div>
+                        <div class="absolute inset-9 rounded-full border border-white/15 animate-[spin_18s_linear_infinite_reverse]"></div>
+
+                        <div class="animate-badge-a hidden sm:flex items-center gap-2 absolute top-6 left-2 z-20 bg-ls-dark/90 backdrop-blur-md border border-ls-red/45 px-3 py-2 rounded-xl shadow-[0_0_20px_rgba(230,0,18,0.22)]">
+                            <i data-lucide="smartphone" class="w-4 h-4 text-ls-redBright"></i>
+                            <span class="font-tech text-xs font-bold uppercase tracking-wider text-white">Celulares</span>
+                        </div>
+
+                        <div class="animate-badge-b hidden sm:flex items-center gap-2 absolute top-10 right-0 z-20 bg-ls-dark/90 backdrop-blur-md border border-white/20 px-3 py-2 rounded-xl shadow-lg">
+                            <i data-lucide="monitor" class="w-4 h-4 text-ls-redBright"></i>
+                            <span class="font-tech text-xs font-bold uppercase tracking-wider text-white">PC &amp; GPU</span>
+                        </div>
+
+                        <div class="animate-badge-b hidden sm:flex items-center gap-2 absolute bottom-8 left-0 z-20 bg-ls-dark/90 backdrop-blur-md border border-white/20 px-3 py-2 rounded-xl shadow-lg">
+                            <i data-lucide="gamepad-2" class="w-4 h-4 text-ls-redBright"></i>
+                            <span class="font-tech text-xs font-bold uppercase tracking-wider text-white">Consoles</span>
+                        </div>
+
+                        <div class="animate-badge-a hidden sm:flex items-center gap-2 absolute bottom-6 right-2 z-20 bg-ls-dark/90 backdrop-blur-md border border-ls-red/45 px-3 py-2 rounded-xl shadow-[0_0_20px_rgba(230,0,18,0.22)]">
+                            <i data-lucide="cpu" class="w-4 h-4 text-ls-redBright"></i>
+                            <span class="font-tech text-xs font-bold uppercase tracking-wider text-white">Hardware</span>
+                        </div>
+
+                        <svg class="relative z-10 w-60 h-60 sm:w-72 sm:h-72 animate-core" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Núcleo de processamento LSTECH">
+                            <defs>
+                                <linearGradient id="cpuOuter" x1="40" y1="40" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#2a2a36"/>
+                                    <stop offset="100%" stop-color="#0e0e14"/>
+                                </linearGradient>
+                                <linearGradient id="cpuBorder" x1="0" y1="0" x2="260" y2="260" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#ff4754"/>
+                                    <stop offset="50%" stop-color="#e60012"/>
+                                    <stop offset="100%" stop-color="#8c000b"/>
+                                </linearGradient>
+                                <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#ff1e2d" stop-opacity="0"/>
+                                    <stop offset="50%" stop-color="#ff4754" stop-opacity="0.7"/>
+                                    <stop offset="100%" stop-color="#ff1e2d" stop-opacity="0"/>
+                                </linearGradient>
+                                <clipPath id="coreClip">
+                                    <rect x="64" y="64" width="132" height="132" rx="18"/>
+                                </clipPath>
+                            </defs>
+
+                            <g stroke="url(#cpuBorder)" stroke-width="4" stroke-linecap="round" class="animate-chip-pulse">
+                                <line x1="82" y1="18" x2="82" y2="44"/>
+                                <line x1="106" y1="18" x2="106" y2="44"/>
+                                <line x1="130" y1="18" x2="130" y2="44"/>
+                                <line x1="154" y1="18" x2="154" y2="44"/>
+                                <line x1="178" y1="18" x2="178" y2="44"/>
+                            </g>
+                            <g stroke="url(#cpuBorder)" stroke-width="4" stroke-linecap="round" class="animate-chip-pulse" style="animation-delay: 0.6s;">
+                                <line x1="82" y1="216" x2="82" y2="242"/>
+                                <line x1="106" y1="216" x2="106" y2="242"/>
+                                <line x1="130" y1="216" x2="130" y2="242"/>
+                                <line x1="154" y1="216" x2="154" y2="242"/>
+                                <line x1="178" y1="216" x2="178" y2="242"/>
+                            </g>
+                            <g stroke="url(#cpuBorder)" stroke-width="4" stroke-linecap="round" class="animate-chip-pulse" style="animation-delay: 0.3s;">
+                                <line x1="18" y1="82" x2="44" y2="82"/>
+                                <line x1="18" y1="106" x2="44" y2="106"/>
+                                <line x1="18" y1="130" x2="44" y2="130"/>
+                                <line x1="18" y1="154" x2="44" y2="154"/>
+                                <line x1="18" y1="178" x2="44" y2="178"/>
+                            </g>
+                            <g stroke="url(#cpuBorder)" stroke-width="4" stroke-linecap="round" class="animate-chip-pulse" style="animation-delay: 0.9s;">
+                                <line x1="216" y1="82" x2="242" y2="82"/>
+                                <line x1="216" y1="106" x2="242" y2="106"/>
+                                <line x1="216" y1="130" x2="242" y2="130"/>
+                                <line x1="216" y1="154" x2="242" y2="154"/>
+                                <line x1="216" y1="178" x2="242" y2="178"/>
+                            </g>
+
+                            <rect x="44" y="44" width="172" height="172" rx="26" fill="url(#cpuOuter)" stroke="url(#cpuBorder)" stroke-width="4.5"/>
+                            <rect x="56" y="56" width="148" height="148" rx="20" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>
+
+                            <g clip-path="url(#coreClip)">
+                                <rect x="64" y="64" width="132" height="132" rx="18" fill="#121218"/>
+                                <path d="M64 100H196M64 130H196M64 160H196M100 64V196M130 64V196M160 64V196" stroke="#e60012" stroke-opacity="0.16" stroke-width="1"/>
+                                <rect x="64" y="114" width="132" height="32" fill="url(#scanGrad)" class="animate-scan"/>
+                            </g>
+
+                            <circle cx="72" cy="72" r="3" fill="#ff1e2d" class="animate-chip-pulse"/>
+                            <circle cx="188" cy="72" r="3" fill="#ff1e2d" class="animate-chip-pulse" style="animation-delay: 0.5s;"/>
+                            <circle cx="72" cy="188" r="3" fill="#ff1e2d" class="animate-chip-pulse" style="animation-delay: 1s;"/>
+                            <circle cx="188" cy="188" r="3" fill="#ff1e2d" class="animate-chip-pulse" style="animation-delay: 1.5s;"/>
+
+                            <text x="130" y="126" text-anchor="middle" fill="#ff2b3a" font-family="Chakra Petch, sans-serif" font-weight="700" font-style="italic" font-size="30" letter-spacing="2">LS</text>
+                            <text x="130" y="156" text-anchor="middle" fill="#e5e8ee" font-family="Chakra Petch, sans-serif" font-weight="700" font-style="italic" font-size="22" letter-spacing="3">TECH</text>
+                            <text x="130" y="176" text-anchor="middle" fill="#959ba6" font-family="Chakra Petch, sans-serif" font-weight="600" font-size="8.5" letter-spacing="2.8">HIGH PERFORMANCE</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="h-px w-full bg-gradient-to-r from-transparent via-ls-red/75 to-transparent"></div>
+
+    <!-- 3. SEÇÃO DE SERVIÇOS -->
+    <section id="servicos" class="py-20 lg:py-28 bg-tech-elevated overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="font-tech font-semibold text-ls-redBright text-sm uppercase tracking-[0.22em]">Especialidades</span>
+                <h2 class="mt-2 font-tech font-bold italic uppercase text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">Nossos Serviços</h2>
+                <p class="mt-4 text-ls-muted text-base sm:text-lg">Soluções técnicas completas para manter seus aparelhos sempre no máximo desempenho.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <div class="service-card rounded-2xl p-7 flex flex-col justify-between reveal" style="transition-delay: 0ms;">
+                    <div>
+                        <div class="service-icon-box w-14 h-14 rounded-xl bg-ls-red/15 border border-ls-red/40 text-ls-redBright flex items-center justify-center mb-6">
+                            <i data-lucide="smartphone" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-tech font-bold uppercase text-2xl text-white tracking-wide">Celulares</h3>
+                        <p class="text-ls-redBright font-tech font-semibold text-xs uppercase tracking-[0.18em] mt-1 mb-3">Reparos e Manutenção</p>
+                        <p class="text-ls-muted text-sm leading-relaxed mb-6">Troca de tela, substituição de bateria, reparo de conector de carga, câmera, áudio e manutenção em placas.</p>
+                    </div>
+                    <a href="#" data-service="Celulares - Reparos e Manutenção" class="js-service-whatsapp inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-ls-whatsapp text-white hover:text-ls-black border border-white/15 hover:border-ls-whatsapp font-semibold text-sm transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Orçar este serviço
+                    </a>
+                </div>
+
+                <div class="service-card rounded-2xl p-7 flex flex-col justify-between reveal" style="transition-delay: 90ms;">
+                    <div>
+                        <div class="service-icon-box w-14 h-14 rounded-xl bg-ls-red/15 border border-ls-red/40 text-ls-redBright flex items-center justify-center mb-6">
+                            <i data-lucide="monitor" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-tech font-bold uppercase text-2xl text-white tracking-wide">Computadores</h3>
+                        <p class="text-ls-redBright font-tech font-semibold text-xs uppercase tracking-[0.18em] mt-1 mb-3">Manutenção e Upgrade</p>
+                        <p class="text-ls-muted text-sm leading-relaxed mb-6">Formatação com backup, instalação de SSD e memória RAM, montagem de PC Gamer e otimização completa.</p>
+                    </div>
+                    <a href="#" data-service="Computadores - Manutenção e Upgrade" class="js-service-whatsapp inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-ls-whatsapp text-white hover:text-ls-black border border-white/15 hover:border-ls-whatsapp font-semibold text-sm transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Orçar este serviço
+                    </a>
+                </div>
+
+                <div class="service-card rounded-2xl p-7 flex flex-col justify-between reveal" style="transition-delay: 180ms;">
+                    <div>
+                        <div class="service-icon-box w-14 h-14 rounded-xl bg-ls-red/15 border border-ls-red/40 text-ls-redBright flex items-center justify-center mb-6">
+                            <i data-lucide="gamepad-2" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-tech font-bold uppercase text-2xl text-white tracking-wide">Videogames</h3>
+                        <p class="text-ls-redBright font-tech font-semibold text-xs uppercase tracking-[0.18em] mt-1 mb-3">Limpeza e Manutenção</p>
+                        <p class="text-ls-muted text-sm leading-relaxed mb-6">Limpeza interna profunda, troca de pasta térmica de alta performance, reparo de controles e portas HDMI.</p>
+                    </div>
+                    <a href="#" data-service="Videogames - Limpeza e Manutenção" class="js-service-whatsapp inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-ls-whatsapp text-white hover:text-ls-black border border-white/15 hover:border-ls-whatsapp font-semibold text-sm transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Orçar este serviço
+                    </a>
+                </div>
+
+                <div class="service-card rounded-2xl p-7 flex flex-col justify-between reveal" style="transition-delay: 240ms;">
+                    <div>
+                        <div class="service-icon-box w-14 h-14 rounded-xl bg-ls-red/15 border border-ls-red/40 text-ls-redBright flex items-center justify-center mb-6">
+                            <i data-lucide="cpu" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-tech font-bold uppercase text-2xl text-white tracking-wide">Hardware</h3>
+                        <p class="text-ls-redBright font-tech font-semibold text-xs uppercase tracking-[0.18em] mt-1 mb-3">Diagnóstico e Reparos</p>
+                        <p class="text-ls-muted text-sm leading-relaxed mb-6">Análise técnica avançada e reparos em placas de vídeo (GPU), placas-mãe, fontes e componentes eletrônicos.</p>
+                    </div>
+                    <a href="#" data-service="Hardware - Diagnóstico e Reparos" class="js-service-whatsapp inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-ls-whatsapp text-white hover:text-ls-black border border-white/15 hover:border-ls-whatsapp font-semibold text-sm transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Orçar este serviço
+                    </a>
+                </div>
+
+                <div class="service-card rounded-2xl p-7 flex flex-col justify-between md:col-span-2 lg:col-span-2 reveal" style="transition-delay: 320ms;">
+                    <div>
+                        <div class="service-icon-box w-14 h-14 rounded-xl bg-ls-red/15 border border-ls-red/40 text-ls-redBright flex items-center justify-center mb-6">
+                            <i data-lucide="settings" class="w-7 h-7"></i>
+                        </div>
+                        <h3 class="font-tech font-bold uppercase text-2xl text-white tracking-wide">Manutenção</h3>
+                        <p class="text-ls-redBright font-tech font-semibold text-xs uppercase tracking-[0.18em] mt-1 mb-3">Preventiva e Corretiva</p>
+                        <p class="text-ls-muted text-sm leading-relaxed mb-6 max-w-2xl">Check-up técnico completo para evitar falhas futuras, controle de temperatura, remoção de vírus/malwares e otimização do sistema para prolongar a vida útil do seu equipamento.</p>
+                    </div>
+                    <a href="#" data-service="Manutenção Preventiva e Corretiva" class="js-service-whatsapp inline-flex items-center justify-center gap-2 w-full sm:w-auto sm:self-start py-3 px-6 rounded-xl bg-white/5 hover:bg-ls-whatsapp text-white hover:text-ls-black border border-white/15 hover:border-ls-whatsapp font-semibold text-sm transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Orçar este serviço
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. DIFERENCIAIS -->
+    <section id="diferenciais" class="relative py-20 bg-circuit-pattern border-y border-white/10 overflow-hidden">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="font-tech font-semibold text-ls-redBright text-sm uppercase tracking-[0.22em]">Compromisso</span>
+                <h2 class="mt-2 font-tech font-bold italic uppercase text-3xl sm:text-4xl text-white tracking-tight">Por que escolher a <span class="text-metal-red">LS</span><span class="text-metal-silver">TECH</span>?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="reveal bg-ls-card/90 backdrop-blur-sm border border-white/10 rounded-2xl p-6 text-center hover:border-ls-red/55 hover:-translate-y-1.5 transition-all shadow-[0_0_24px_rgba(230,0,18,0.08)]" style="transition-delay: 0ms;">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-ls-red/15 border border-ls-red/40 text-ls-redBright flex items-center justify-center mb-4">
+                        <i data-lucide="search-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-tech font-bold uppercase text-lg text-white mb-2">Diagnóstico Preciso</h3>
+                    <p class="text-sm text-ls-muted leading-relaxed">Avaliação técnica detalhada para identificar a causa real do problema sem achismos.</p>
+                </div>
+
+                <div class="reveal bg-ls-card/90 backdrop-blur-sm border border-white/10 rounded-2xl p-6 text-center hover:border-ls-red/55 hover:-translate-y-1.5 transition-all shadow-[0_0_24px_rgba(230,0,18,0.08)]" style="transition-delay: 90ms;">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-ls-red/15 border border-ls-red/40 text-ls-redBright flex items-center justify-center mb-4">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-tech font-bold uppercase text-lg text-white mb-2">Agilidade na Entrega</h3>
+                    <p class="text-sm text-ls-muted leading-relaxed">Priorizamos reparos rápidos e seguros para você não ficar sem seu equipamento.</p>
+                </div>
+
+                <div class="reveal bg-ls-card/90 backdrop-blur-sm border border-white/10 rounded-2xl p-6 text-center hover:border-ls-red/55 hover:-translate-y-1.5 transition-all shadow-[0_0_24px_rgba(230,0,18,0.08)]" style="transition-delay: 180ms;">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-ls-red/15 border border-ls-red/40 text-ls-redBright flex items-center justify-center mb-4">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-tech font-bold uppercase text-lg text-white mb-2">Garantia no Serviço</h3>
+                    <p class="text-sm text-ls-muted leading-relaxed">Peças de qualidade e garantia real em toda manutenção realizada na loja.</p>
+                </div>
+
+                <div class="reveal bg-ls-card/90 backdrop-blur-sm border border-white/10 rounded-2xl p-6 text-center hover:border-ls-red/55 hover:-translate-y-1.5 transition-all shadow-[0_0_24px_rgba(230,0,18,0.08)]" style="transition-delay: 270ms;">
+                    <div class="w-14 h-14 mx-auto rounded-full bg-ls-red/15 border border-ls-red/40 text-ls-redBright flex items-center justify-center mb-4">
+                        <i data-lucide="handshake" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-tech font-bold uppercase text-lg text-white mb-2">Atendimento Transparente</h3>
+                    <p class="text-sm text-ls-muted leading-relaxed">Orçamento claro e aprovado antes de qualquer execução. Sem surpresas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CONTATO E ORÇAMENTO RÁPIDO -->
+    <section id="contato" class="relative py-20 lg:py-28 bg-tech-elevated overflow-hidden">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="font-tech font-semibold text-ls-redBright text-sm uppercase tracking-[0.22em]">Fale Conosco</span>
+                <h2 class="mt-2 font-tech font-bold italic uppercase text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight">Contato &amp; Orçamento Rápido</h2>
+                <p class="mt-4 text-ls-muted text-base sm:text-lg">Preencha o formulário abaixo para enviar sua solicitação direto para o nosso WhatsApp.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                <div class="lg:col-span-7 reveal">
+                    <div class="bg-ls-card/95 border border-white/12 rounded-3xl p-7 sm:p-10 shadow-2xl">
+                        <h3 class="font-tech font-bold uppercase text-2xl text-white mb-2">Solicitar Orçamento</h3>
+                        <p class="text-sm text-ls-muted mb-7">Ao clicar em enviar, seu WhatsApp abrirá automaticamente com a mensagem preenchida.</p>
+
+                        <form id="whatsapp-form" class="space-y-5">
+                            <div>
+                                <label for="nome" class="block text-sm font-medium text-ls-silver mb-2">Seu Nome</label>
+                                <input type="text" id="nome" required placeholder="Ex: Lucas Silva" class="w-full px-4 py-3.5 rounded-xl bg-ls-black/90 border border-white/15 text-white placeholder-ls-muted/60 focus:border-ls-red focus:ring-2 focus:ring-ls-red/25 outline-none transition-all text-sm">
+                            </div>
+
+                            <div>
+                                <label for="servico" class="block text-sm font-medium text-ls-silver mb-2">Equipamento / Serviço Desejado</label>
+                                <select id="servico" required class="w-full px-4 py-3.5 rounded-xl bg-ls-black/90 border border-white/15 text-white focus:border-ls-red focus:ring-2 focus:ring-ls-red/25 outline-none transition-all text-sm">
+                                    <option value="" disabled selected>Selecione uma opção...</option>
+                                    <option value="Celulares (Reparos e Manutenção)">Celulares — Reparos e Manutenção</option>
+                                    <option value="Computadores (Manutenção e Upgrade)">Computadores — Manutenção e Upgrade</option>
+                                    <option value="Videogames (Limpeza e Manutenção)">Videogames — Limpeza e Manutenção</option>
+                                    <option value="Hardware (Diagnóstico e Reparos)">Hardware — Diagnóstico e Reparos</option>
+                                    <option value="Manutenção Preventiva e Corretiva">Manutenção — Preventiva e Corretiva</option>
+                                    <option value="Outro serviço">Outro serviço</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="problema" class="block text-sm font-medium text-ls-silver mb-2">Descrição do Problema</label>
+                                <textarea id="problema" rows="4" required placeholder="Conte o que está acontecendo com seu aparelho (ex: tela quebrada, PS5 esquentando muito, PC não liga...)" class="w-full px-4 py-3.5 rounded-xl bg-ls-black/90 border border-white/15 text-white placeholder-ls-muted/60 focus:border-ls-red focus:ring-2 focus:ring-ls-red/25 outline-none transition-all text-sm resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full inline-flex items-center justify-center gap-2.5 bg-ls-whatsapp hover:bg-ls-whatsappHover text-ls-black font-bold py-4 px-6 rounded-xl shadow-lg shadow-green-500/20 transition-all hover:-translate-y-0.5 cursor-pointer text-base">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                                Enviar Pedido no WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-4 reveal" style="transition-delay: 120ms;">
+                    <a href="https://wa.me/5511961831442" class="js-whatsapp-link flex items-center gap-4 bg-ls-card/95 border border-white/12 hover:border-ls-whatsapp/60 hover:-translate-y-1 rounded-2xl p-5 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-ls-whatsapp/15 text-ls-whatsapp flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.85 11.85 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.46-8.42Zm-8.44 18.3h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.81 9.81 0 0 1 2.89 6.98c0 5.45-4.43 9.88-9.87 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs font-tech font-semibold uppercase tracking-wider text-ls-muted">WhatsApp Direto</p>
+                            <p class="js-whatsapp-display text-white font-semibold text-base mt-0.5">(11) 96183-1442</p>
+                        </div>
+                    </a>
+
+                    <a href="https://instagram.com/lstech.ti" class="js-instagram-link flex items-center gap-4 bg-ls-card/95 border border-white/12 hover:border-ls-red/60 hover:-translate-y-1 rounded-2xl p-5 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm8.93 1.35a1.13 1.13 0 1 1 0 2.26 1.13 1.13 0 0 1 0-2.26ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs font-tech font-semibold uppercase tracking-wider text-ls-muted">Instagram</p>
+                            <p class="js-store-instagram text-white font-medium text-sm sm:text-base mt-0.5">@lstech.ti</p>
+                        </div>
+                    </a>
+
+                    <div class="flex items-center gap-4 bg-ls-card/95 border border-white/12 hover:-translate-y-1 rounded-2xl p-5 transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-ls-red/15 text-ls-redBright flex items-center justify-center shrink-0">
+                            <i data-lucide="map-pin" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-tech font-semibold uppercase tracking-wider text-ls-muted">Endereço / Região</p>
+                            <p class="js-store-address text-white font-medium text-sm sm:text-base mt-0.5">Taboão da Serra - SP</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER -->
+    <footer class="bg-ls-black border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+            <div class="font-tech font-bold italic text-3xl tracking-wider mb-1">
+                <span class="text-metal-red">LS</span><span class="text-metal-silver">TECH</span>
+            </div>
+            <p class="js-subtitle font-tech font-semibold uppercase text-xs tracking-[0.25em] text-ls-redBright mb-3">Assistência Técnica</p>
+            <p class="js-slogan font-tech text-xs sm:text-sm uppercase tracking-[0.22em] text-ls-silver mb-6">Tecnologia • Desempenho • Confiança</p>
+            <div class="w-24 h-px bg-ls-red/50 mb-6"></div>
+            <p class="text-xs text-ls-muted">&copy; <span id="current-year"></span> <span class="js-store-name text-white font-semibold">LSTECH</span> Assistência Técnica. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- 7. BOTÃO FLUTUANTE DO WHATSAPP -->
+    <a href="#" aria-label="Falar no WhatsApp" class="js-whatsapp-link animate-whatsapp-pulse fixed bottom-6 right-6 z-50 w-14 h-14 sm:w-16 sm:h-16 bg-ls-whatsapp hover:bg-ls-whatsappHover text-ls-black rounded-full flex items-center justify-center shadow-2xl transition-transform hover:scale-110">
+        <svg class="w-7 h-7 sm:w-8 sm:h-8 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.85 11.85 0 0 0 5.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.46-8.42Zm-8.44 18.3h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.81 9.81 0 0 1 2.89 6.98c0 5.45-4.43 9.88-9.87 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+        </svg>
+    </a>
+
+    <script>
+        const DADOS_LOJA = {
+            nomeLoja: "LSTECH",
+            subtitulo: "Assistência Técnica",
+            slogan: "Tecnologia • Desempenho • Confiança",
+            whatsapp: "5511961831442",
+            whatsappExibicao: "(11) 96183-1442",
+            instagram: "@lstech.ti",
+            endereco: "Taboão da Serra - SP"
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (window.lucide && typeof window.lucide.createIcons === "function") {
+                window.lucide.createIcons();
+            }
+
+            const yearEl = document.getElementById("current-year");
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            document.querySelectorAll(".js-store-name").forEach(el => { el.textContent = DADOS_LOJA.nomeLoja; });
+            document.querySelectorAll(".js-subtitle").forEach(el => { el.textContent = DADOS_LOJA.subtitulo; });
+            document.querySelectorAll(".js-slogan").forEach(el => { el.textContent = DADOS_LOJA.slogan; });
+            document.querySelectorAll(".js-whatsapp-display").forEach(el => { el.textContent = DADOS_LOJA.whatsappExibicao; });
+            document.querySelectorAll(".js-store-address").forEach(el => { el.textContent = DADOS_LOJA.endereco; });
+            document.querySelectorAll(".js-store-instagram").forEach(el => { el.textContent = DADOS_LOJA.instagram; });
+
+            const instaUser = DADOS_LOJA.instagram.replace("@", "").trim();
+            document.querySelectorAll(".js-instagram-link").forEach(link => {
+                link.href = `https://instagram.com/${instaUser}`;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+            });
+
+            const msgPadrao = `Olá! Vim pelo site da ${DADOS_LOJA.nomeLoja} e gostaria de solicitar um orçamento.`;
+            const urlPadrao = `https://wa.me/${DADOS_LOJA.whatsapp}?text=${encodeURIComponent(msgPadrao)}`;
+            document.querySelectorAll(".js-whatsapp-link").forEach(link => {
+                link.href = urlPadrao;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+            });
+
+            document.querySelectorAll(".js-service-whatsapp").forEach(link => {
+                const servico = link.getAttribute("data-service") || "Serviço";
+                const msgServico = `Olá! Vim pelo site da ${DADOS_LOJA.nomeLoja} e gostaria de um orçamento para: *${servico}*.`;
+                link.href = `https://wa.me/${DADOS_LOJA.whatsapp}?text=${encodeURIComponent(msgServico)}`;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+            const progressBar = document.getElementById("scroll-progress");
+            if (progressBar) {
+                window.addEventListener("scroll", () => {
+                    const scrollTop = window.scrollY;
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                    progressBar.style.width = `${progress}%`;
+                }, { passive: true });
+            }
+
+            const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener("click", () => {
+                    const isHidden = mobileMenu.classList.toggle("hidden");
+                    mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+                });
+                document.querySelectorAll(".mobile-link").forEach(link => {
+                    link.addEventListener("click", () => {
+                        mobileMenu.classList.add("hidden");
+                        mobileMenuBtn.setAttribute("aria-expanded", "false");
+                    });
+                });
+            }
+
+            const whatsappForm = document.getElementById("whatsapp-form");
+            if (whatsappForm) {
+                whatsappForm.addEventListener("submit", (event) => {
+                    event.preventDefault();
+
+                    const nome = document.getElementById("nome").value.trim();
+                    const servico = document.getElementById("servico").value;
+                    const problema = document.getElementById("problema").value.trim();
+
+                    const texto = `Olá, equipe *${DADOS_LOJA.nomeLoja}*!
+Me chamo *${nome}* e gostaria de solicitar um orçamento.
+
+*Serviço/Equipamento:* ${servico}
+*Descrição do problema:* ${problema}`;
+                    const url = `https://wa.me/${DADOS_LOJA.whatsapp}?text=${encodeURIComponent(texto)}`;
+
+                    window.open(url, "_blank", "noopener,noreferrer");
+                });
+            }
+        });
+    </script>
+</body>
+</html>
